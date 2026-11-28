@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 920" role="img" aria-labelledby="title description">
+  <title id="title">Vinu Thomas portrait placeholder</title>
+  <description id="description">Professional portrait asset to be supplied</description>
+  <rect width="720" height="920" fill="#dce8e4"/>
+  <circle cx="360" cy="300" r="170" fill="#9aaba5"/>
+  <path d="M90 920c18-238 128-354 270-354s252 116 270 354" fill="#718680"/>
+  <path d="M194 920c15-177 84-270 166-270s151 93 166 270" fill="#10251f" opacity=".78"/>
+  <text x="360" y="720" text-anchor="middle" fill="#10251f" font-family="Georgia, serif" font-size="58">Vinu Thomas</text>
+  <text x="360" y="770" text-anchor="middle" fill="#10251f" font-family="Arial, sans-serif" font-size="18" letter-spacing="5">PORTRAIT TO BE ADDED</text>
+</svg>
