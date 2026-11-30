@@ -8,6 +8,7 @@ const navItems = [
   ['Expertise', 'expertise'],
   ['Credentials', 'credentials'],
   ['Knowledge', 'knowledge'],
+  ['Gallery', 'gallery'],
   ['Contact', 'contact'],
 ];
 
@@ -224,6 +225,87 @@ function Knowledge() {
   );
 }
 
+const galleryImages = [
+  {
+    src: '/ai_image2.jpg',
+    alt: 'Industrial energy and process infrastructure',
+  },
+  {
+    src: '/port-tanks.jpg',
+    alt: 'Port storage tanks and terminal infrastructure',
+  },
+  {
+    src: '/What-is-petrochemical-industry.jpg',
+    alt: 'Petrochemical industry infrastructure and operations',
+  },
+];
+
+function Gallery() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const interval = window.setInterval(() => {
+      setActiveIndex(current => (current + 1) % galleryImages.length);
+    }, 4000);
+
+    return () => window.clearInterval(interval);
+  }, [paused]);
+
+  const showPrevious = () => {
+    setActiveIndex(current => (current - 1 + galleryImages.length) % galleryImages.length);
+  };
+
+  const showNext = () => {
+    setActiveIndex(current => (current + 1) % galleryImages.length);
+  };
+
+  return (
+    <section
+      className="section gallery"
+      id="gallery"
+      aria-labelledby="gallery-title"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <SectionLabel index="05">Industry gallery</SectionLabel>
+      <div className="gallery-header reveal">
+        <div className="section-heading">
+          <p className="kicker">Infrastructure in focus</p>
+          <h2 id="gallery-title">Engineering environments.</h2>
+        </div>
+      </div>
+      <div className="gallery-frame reveal">
+        {galleryImages.map((image, index) => (
+          <figure
+            className={index === activeIndex ? 'gallery-slide active' : 'gallery-slide'}
+            key={image.src}
+            aria-hidden={index !== activeIndex}
+          >
+            <img src={image.src} alt={image.alt} />
+          </figure>
+        ))}
+        <button className="gallery-control previous" type="button" onClick={showPrevious} aria-label="Previous image">‹</button>
+        <button className="gallery-control next" type="button" onClick={showNext} aria-label="Next image">›</button>
+        <div className="gallery-dots" aria-label="Choose an image">
+          {galleryImages.map((image, index) => (
+            <button
+              key={image.src}
+              type="button"
+              className={index === activeIndex ? 'active' : ''}
+              onClick={() => setActiveIndex(index)}
+              aria-label={`Show image ${index + 1}`}
+              aria-current={index === activeIndex ? 'true' : undefined}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   const [submissionStatus, setSubmissionStatus] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -256,7 +338,7 @@ function Contact() {
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="contact-inner reveal">
-        <SectionLabel index="05">Professional inquiry</SectionLabel>
+        <SectionLabel index="06">Professional inquiry</SectionLabel>
         <p className="kicker">Contact</p>
         <h2 id="contact-title">Let’s connect.</h2>
         <p className="contact-intro">Have a project in mind? We’re here to help you execute it.</p>
@@ -372,6 +454,7 @@ function App() {
         <Expertise/>
         <Credentials/>
         <Knowledge/>
+        <Gallery/>
         <Contact/>
       </main>
     </>
