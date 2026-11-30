@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { experience, expertise, profile, projects, qualifications, technicalCategories } from './data';
+import { expertise, profile, qualifications, technicalCategories } from './data';
 import './styles.css';
 
 const navItems = [
   ['About', 'about'],
   ['Expertise', 'expertise'],
-  ['Experience', 'experience'],
-  ['Projects', 'projects'],
   ['Credentials', 'credentials'],
   ['Knowledge', 'knowledge'],
   ['Contact', 'contact'],
@@ -104,7 +102,7 @@ function Hero() {
         <p className="hero-role">{profile.title}</p>
         <p className="hero-lede">Senior Engineering &amp; Operations Leader with more than three decades of international experience across instrumentation, process control, aviation fuel infrastructure and industrial automation.</p>
         <div className="hero-actions">
-          <a className="button primary" href="#experience">Explore Experience <Icon name="arrow"/></a>
+          <a className="button primary" href="#expertise">Explore Expertise <Icon name="arrow"/></a>
           <a className="text-link consultation-cta" href="#contact">Book a consultation</a>
         </div>
       </div>
@@ -180,128 +178,10 @@ function Expertise() {
   );
 }
 
-function Experience() {
-  const [openIndexes, setOpenIndexes] = useState(() => new Set([0]));
-  const toggleExperience = (index) => {
-    setOpenIndexes(current => {
-      const next = new Set(current);
-      if (next.has(index)) next.delete(index);
-      else next.add(index);
-      return next;
-    });
-  };
-  return (
-    <section className="section experience" id="experience" aria-labelledby="experience-title">
-      <SectionLabel index="03">Career</SectionLabel>
-      <div className="section-heading reveal">
-        <p className="kicker">Professional experience</p>
-        <h2 id="experience-title">A career built across<br/>engineering and operations.</h2>
-      </div>
-      <div className="timeline">
-        {experience.map((item, i) => {
-          const open = openIndexes.has(i);
-          return (
-            <article className={`timeline-item ${open ? 'open' : ''}`} key={`${item.period}-${item.role}`}>
-              <time>{item.period}</time>
-              <button
-                className="timeline-toggle"
-                type="button"
-                aria-expanded={open}
-                aria-controls={`experience-detail-${i}`}
-                aria-label={`${open ? 'Collapse' : 'Expand'} details for ${item.role}`}
-                onClick={() => toggleExperience(i)}
-              >
-                <span>
-                  <strong>{item.role}</strong>
-                  <small>{item.organization} · {item.location}</small>
-                </span>
-                <span className="disclosure-control">
-                  <small>{open ? 'Hide details' : 'View details'}</small>
-                  <span className="timeline-plus" aria-hidden="true"/>
-                </span>
-              </button>
-              {open && (
-                <div className="timeline-detail" id={`experience-detail-${i}`}>
-                  <div className="timeline-detail-inner">
-                    <p>{item.summary}</p>
-                    <ul>{item.responsibilities.map(text => <li key={text}>{text}</li>)}</ul>
-                  </div>
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
-function Projects() {
-  const [openProjects, setOpenProjects] = useState(() => new Set([0]));
-  const toggleProject = (index) => {
-    setOpenProjects(current => {
-      const next = new Set(current);
-      if (next.has(index)) next.delete(index);
-      else next.add(index);
-      return next;
-    });
-  };
-  return (
-    <section className="section projects" id="projects" aria-labelledby="projects-title">
-      <SectionLabel index="04">Selected contributions</SectionLabel>
-      <div className="projects-header reveal">
-        <div className="section-heading">
-          <p className="kicker">Major projects &amp; industry contributions</p>
-          <h2 id="projects-title">International infrastructure.<br/>Engineering responsibility.</h2>
-        </div>
-        <p>Selected airport, pipeline, storage and industrial projects drawn from the professional CV.</p>
-      </div>
-      <div className="project-list">
-        {projects.map((project, i) => {
-          const open = openProjects.has(i);
-          return (
-            <article className={`project-row ${open ? 'open' : ''}`} key={project.name}>
-              <button
-                className="project-toggle"
-                type="button"
-                aria-expanded={open}
-                aria-controls={`project-detail-${i}`}
-                aria-label={`${open ? 'Collapse' : 'Expand'} details for ${project.name}`}
-                onClick={() => toggleProject(i)}
-              >
-                <span className="project-number">{String(i + 1).padStart(2, '0')}</span>
-                <span className="project-title">
-                  <small>{project.location} · {project.period}</small>
-                  <strong>{project.name}</strong>
-                </span>
-                <span className="disclosure-control">
-                  <small>{open ? 'Hide details' : 'View details'}</small>
-                  <span className="project-expand" aria-hidden="true"/>
-                </span>
-              </button>
-              {open && (
-                <div className="project-detail" id={`project-detail-${i}`}>
-                  <div className="project-detail-inner">
-                    <dl>
-                      <div><dt>Client / Organization</dt><dd>{project.client}</dd></div>
-                      <div><dt>Scope</dt><dd>{project.scope}</dd></div>
-                      <div><dt>His responsibility</dt><dd>{project.responsibility}</dd></div>
-                    </dl>
-                  </div>
-                </div>
-              )}
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-
 function Credentials() {
   return (
     <section className="section credentials" id="credentials" aria-labelledby="credentials-title">
-      <SectionLabel index="05">Credentials</SectionLabel>
+      <SectionLabel index="03">Credentials</SectionLabel>
       <div className="credential-layout">
         <div className="section-heading reveal">
           <p className="kicker">Education &amp; professional credentials</p>
@@ -324,7 +204,7 @@ function Credentials() {
 function Knowledge() {
   return (
     <section className="section knowledge" id="knowledge" aria-labelledby="knowledge-title">
-      <SectionLabel index="06">Technical knowledge</SectionLabel>
+      <SectionLabel index="04">Technical knowledge</SectionLabel>
       <div className="knowledge-header reveal">
         <div className="section-heading">
           <p className="kicker">Systems &amp; industry standards</p>
@@ -345,29 +225,92 @@ function Knowledge() {
 }
 
 function Contact() {
+  const [submissionStatus, setSubmissionStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    setSubmissionStatus('');
+
+    try {
+      const response = await fetch('https://formspree.io/f/xoedopvr', {
+        method: 'POST',
+        body: new FormData(event.currentTarget),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        event.currentTarget.reset();
+        setSubmissionStatus('Thank you. Your message has been sent successfully.');
+      } else {
+        setSubmissionStatus('We could not send your message. Please try again or connect on LinkedIn.');
+      }
+    } catch {
+      setSubmissionStatus('We could not send your message. Please check your connection and try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="contact-inner reveal">
-        <SectionLabel index="07">Professional inquiry</SectionLabel>
+        <SectionLabel index="05">Professional inquiry</SectionLabel>
         <p className="kicker">Contact</p>
-        <h2 id="contact-title">Start a professional<br/><em>engineering conversation.</em></h2>
-        <div className="contact-grid">
-          <div className="contact-item">
-            <Icon name="mail" size={22}/>
-            <span><small>Professional email</small><strong>Request email confirmation</strong></span>
+        <h2 id="contact-title">Let’s connect.</h2>
+        <p className="contact-intro">Have a project in mind? We’re here to help you execute it.</p>
+        <div className="contact-form-layout">
+          <div className="contact-form-copy">
+            <h3>Get in touch</h3>
+            <p>Fill in the form below and we’ll connect you with Vinu Thomas.</p>
+            <a className="linkedin-link" href="https://www.linkedin.com/in/vintoms?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer">
+              <Icon name="linkedin" size={20}/> Connect on LinkedIn
+            </a>
           </div>
-          <div className="contact-item">
-            <Icon name="phone" size={22}/>
-            <span><small>Phone</small><strong>Available on request</strong></span>
-          </div>
-          <div className="contact-item">
-            <Icon name="linkedin" size={22}/>
-            <span><small>LinkedIn</small><strong>Profile to be added</strong></span>
-          </div>
-          <div className="contact-item">
-            <span className="location-pin" aria-hidden="true"/>
-            <span><small>Location</small><strong>{profile.location}</strong></span>
-          </div>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="form-fields">
+              <label>
+                <span>First name</span>
+                <input name="firstName" autoComplete="given-name" required />
+              </label>
+              <label>
+                <span>Surname</span>
+                <input name="surname" autoComplete="family-name" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input name="email" type="email" autoComplete="email" required />
+              </label>
+              <label>
+                <span>Company</span>
+                <input name="company" autoComplete="organization" />
+              </label>
+              <label>
+                <span>Job title</span>
+                <input name="jobTitle" autoComplete="organization-title" />
+              </label>
+              <label>
+                <span>Query type</span>
+                <select name="queryType" defaultValue="" required>
+                  <option value="" disabled>Select a query type</option>
+                  <option>Service requirement</option>
+                  <option>Personal connection</option>
+                  <option>Job related</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label className="form-field-wide">
+                <span>Query details</span>
+                <textarea name="queryDetails" rows="5" required />
+              </label>
+            </div>
+            <p className="form-consent">By submitting this form, you consent to sending your entered information so that we can respond to you at the earliest.</p>
+            <button className="button primary form-submit" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Sending...' : 'Submit'} <Icon name="arrow"/>
+            </button>
+            <p className="form-status" role="status" aria-live="polite">{submissionStatus}</p>
+          </form>
         </div>
       </div>
       <footer>
@@ -407,6 +350,7 @@ function App() {
           image: 'https://www.vinuthomas.com/vinu.png',
           jobTitle: 'Control & Instrumentation Engineering Professional',
           description: 'Senior engineering and operations leader with more than 30 years of experience in Oil & Gas, energy, aviation fuel infrastructure and industrial automation.',
+          sameAs: ['https://www.linkedin.com/in/vintoms?utm_source=share_via&utm_content=profile&utm_medium=member_android'],
           knowsAbout: ['Instrumentation and Control Engineering', 'Industrial Automation', 'PLC', 'SCADA', 'DCS', 'Safety Instrumented Systems', 'Fire and Gas Systems', 'Aviation Fuel Infrastructure'],
           address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' },
         },
@@ -426,8 +370,6 @@ function App() {
         <Hero/>
         <About/>
         <Expertise/>
-        <Experience/>
-        <Projects/>
         <Credentials/>
         <Knowledge/>
         <Contact/>
