@@ -4,7 +4,7 @@ export const profile = {
   positioning: 'Senior Engineering & Operations Leader',
   industries: ['Oil & Gas', 'Energy', 'Aviation Fuel Infrastructure', 'Industrial Automation'],
   experienceYears: '30+',
-  emailPlaceholder: 'Professional email available on request',
+  email: 'vintoms@outlook.com',
   phonePlaceholder: 'Professional phone available on request',
   location: 'Bangalore, India',
   linkedinPlaceholder: 'LinkedIn profile to be added',

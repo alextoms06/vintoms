@@ -6,6 +6,7 @@ import './styles.css';
 const navItems = [
   ['About', 'about'],
   ['Expertise', 'expertise'],
+  ['Services', 'services'],
   ['Credentials', 'credentials'],
   ['Knowledge', 'knowledge'],
   ['Gallery', 'gallery'],
@@ -135,7 +136,7 @@ function Hero() {
 
 function About() {
   return (
-    <section className="section about" id="about" aria-labelledby="about-title">
+    <section className="section about matrix-surface" id="about" aria-labelledby="about-title">
       <SectionLabel index="01">Profile</SectionLabel>
       <div className="about-grid">
         <div className="section-heading reveal">
@@ -179,10 +180,130 @@ function Expertise() {
   );
 }
 
+export const engineeringServices = [
+  {
+    title: 'Instrumentation & Control Engineering',
+    description: 'Engineering expertise in instrumentation selection, design, specification and system integration for industrial facilities. Support covers reliable measurement, process monitoring and control system implementation across complex engineering environments.',
+  },
+  {
+    title: 'Process Control & Industrial Automation',
+    description: 'Development and integration of automation solutions to improve process reliability, efficiency and operational performance. Expertise includes PLC, SCADA, DCS and RTU-based control systems for industrial applications.',
+  },
+  {
+    title: 'Aviation Fuel Infrastructure',
+    description: 'Engineering and technical support for airport fuel farms, aircraft fuelling systems and aviation fuel distribution infrastructure. Experience spans fuel storage, hydrant networks, pumping systems and associated control and monitoring facilities.',
+  },
+  {
+    title: 'Pipeline & Terminal Automation',
+    description: 'Instrumentation and automation solutions for fuel pipelines, storage terminals and distribution facilities. This includes terminal control systems, pipeline monitoring, leak detection interfaces and operational system integration.',
+  },
+  {
+    title: 'Functional Safety & SIS',
+    description: 'Technical expertise in Safety Instrumented Systems and functional safety practices for industrial applications. Support includes safety system engineering aligned with IEC 61508 and IEC 61511 principles.',
+  },
+  {
+    title: 'Fire & Gas Detection Systems',
+    description: 'Engineering support for Fire and Gas detection and protection systems in industrial and infrastructure facilities. Focus areas include system design, detector integration, monitoring and coordination with plant safety systems.',
+  },
+  {
+    title: 'Engineering Project & Contract Management',
+    description: 'Coordination of engineering projects, contractors and multidisciplinary teams from planning through execution. Emphasis is placed on technical compliance, project coordination, quality, safety and timely delivery.',
+  },
+  {
+    title: 'Operations & Engineering Management',
+    description: 'Leadership support for engineering and operational activities across complex industrial facilities. Focus areas include operational excellence, regulatory compliance, stakeholder coordination and continuous improvement.',
+  },
+  {
+    title: 'Technical Consultancy & Engineering Advisory',
+    description: 'Independent technical guidance for instrumentation, control, automation and industrial infrastructure projects. Support draws on more than 30 years of engineering experience across oil and gas, utilities and aviation fuel infrastructure.',
+  },
+];
+
+function Services() {
+  const [openService, setOpenService] = useState(-1);
+
+  return (
+    <section className="section services matrix-surface" id="services" aria-labelledby="services-title">
+      <SectionLabel index="03">Engineering services</SectionLabel>
+      <div className="services-header section-heading reveal">
+        <p className="kicker">Services</p>
+        <h2 id="services-title">Engineering expertise.<br/>Practical support.</h2>
+      </div>
+      <div className="services-list">
+        {engineeringServices.map((service, index) => (
+          <article className={`service-row ${openService === index ? 'open' : ''}`} key={service.title}>
+            <button
+              type="button"
+              className="service-toggle"
+              aria-expanded={openService === index}
+              aria-controls={`service-preview-${index}`}
+              onClick={() => setOpenService(current => current === index ? -1 : index)}
+            >
+              <span className="service-number">{String(index + 1).padStart(2, '0')}</span>
+              <span>{service.title}</span>
+              <span className="service-indicator" aria-hidden="true"/>
+            </button>
+            {openService === index && (
+              <div className="service-preview" id={`service-preview-${index}`}>
+                <a className="service-more" href={`/services#service-${index + 1}`}>
+                  Know more <Icon name="arrow" size={17}/>
+                </a>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function ServicesPage() {
+  useEffect(() => {
+    if (!window.location.hash) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(decodeURIComponent(window.location.hash.slice(1)))?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  return (
+    <div className="services-page">
+      <header className="services-page-header">
+        <a className="brand" href="/" aria-label="Vinu Thomas — home">
+          <span className="brand-name">Vinu Thomas</span>
+        </a>
+        <a className="services-back-link" href="/#services">Back to portfolio</a>
+      </header>
+      <main>
+        <section className="services-page-intro" aria-labelledby="all-services-title">
+          <p className="kicker">Engineering services</p>
+          <h1 id="all-services-title">Expertise for complex<br/>engineering environments.</h1>
+          <p>Technical and operational support across instrumentation, automation, industrial infrastructure and aviation fuel systems.</p>
+        </section>
+        <div className="services-page-list">
+          {engineeringServices.map((service, index) => (
+            <article className="service-detail-page" id={`service-${index + 1}`} key={service.title}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2>{service.title}</h2>
+                <p>{service.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </main>
+      <footer className="services-page-footer">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href="/#contact">Get in touch</a>
+      </footer>
+    </div>
+  );
+}
+
 function Credentials() {
   return (
-    <section className="section credentials" id="credentials" aria-labelledby="credentials-title">
-      <SectionLabel index="03">Credentials</SectionLabel>
+    <section className="section credentials matrix-surface" id="credentials" aria-labelledby="credentials-title">
+      <SectionLabel index="04">Credentials</SectionLabel>
       <div className="credential-layout">
         <div className="section-heading reveal">
           <p className="kicker">Education &amp; professional credentials</p>
@@ -204,8 +325,8 @@ function Credentials() {
 
 function Knowledge() {
   return (
-    <section className="section knowledge" id="knowledge" aria-labelledby="knowledge-title">
-      <SectionLabel index="04">Technical knowledge</SectionLabel>
+    <section className="section knowledge matrix-surface" id="knowledge" aria-labelledby="knowledge-title">
+      <SectionLabel index="05">Technical knowledge</SectionLabel>
       <div className="knowledge-header reveal">
         <div className="section-heading">
           <p className="kicker">Systems &amp; industry standards</p>
@@ -214,11 +335,18 @@ function Knowledge() {
       </div>
       <div className="knowledge-grid">
         {technicalCategories.map(([title, detail], i) => (
-          <article className="knowledge-card reveal" key={title}>
-            <span>{String(i + 1).padStart(2, '0')}</span>
-            <h3>{title}</h3>
-            <p>{detail}</p>
-          </article>
+          <details className="knowledge-card reveal" key={title}>
+            <summary>
+              <span>{String(i + 1).padStart(2, '0')}</span>
+              <h3>{title}</h3>
+              <span className="knowledge-indicator" aria-hidden="true"/>
+            </summary>
+            <ul className="knowledge-skills">
+              {detail.split(',').map(skill => skill.trim()).filter(Boolean).map(skill => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </details>
         ))}
       </div>
     </section>
@@ -270,7 +398,7 @@ function Gallery() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <SectionLabel index="05">Industry gallery</SectionLabel>
+      <SectionLabel index="06">Industry gallery</SectionLabel>
       <div className="gallery-header reveal">
         <div className="section-heading">
           <p className="kicker">Infrastructure in focus</p>
@@ -278,6 +406,7 @@ function Gallery() {
         </div>
       </div>
       <div className="gallery-frame reveal">
+        <div className="gallery-image-stage">
         {galleryImages.map((image, index) => (
           <figure
             className={index === activeIndex ? 'gallery-slide active' : 'gallery-slide'}
@@ -287,6 +416,7 @@ function Gallery() {
             <img src={image.src} alt={image.alt} />
           </figure>
         ))}
+        </div>
         <button className="gallery-control previous" type="button" onClick={showPrevious} aria-label="Previous image">‹</button>
         <button className="gallery-control next" type="button" onClick={showNext} aria-label="Next image">›</button>
         <div className="gallery-dots" aria-label="Choose an image">
@@ -338,7 +468,7 @@ function Contact() {
   return (
     <section className="contact" id="contact" aria-labelledby="contact-title">
       <div className="contact-inner reveal">
-        <SectionLabel index="06">Professional inquiry</SectionLabel>
+        <SectionLabel index="07">Professional inquiry</SectionLabel>
         <p className="kicker">Contact</p>
         <h2 id="contact-title">Let’s connect.</h2>
         <p className="contact-intro">Have a project in mind? We’re here to help you execute it.</p>
@@ -346,6 +476,9 @@ function Contact() {
           <div className="contact-form-copy">
             <h3>Get in touch</h3>
             <p>Fill in the form below and we’ll connect you with Vinu Thomas.</p>
+            <a className="contact-email" href={`mailto:${profile.email}`}>
+              <Icon name="mail" size={20}/>{profile.email}
+            </a>
             <a className="linkedin-link" href="https://www.linkedin.com/in/vintoms?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noreferrer">
               <Icon name="linkedin" size={20}/> Connect on LinkedIn
             </a>
@@ -363,6 +496,10 @@ function Contact() {
               <label>
                 <span>Email</span>
                 <input name="email" type="email" autoComplete="email" required />
+              </label>
+              <label>
+                <span>Phone number</span>
+                <input name="phoneNumber" type="tel" autoComplete="tel" required />
               </label>
               <label>
                 <span>Company</span>
@@ -407,7 +544,18 @@ function Contact() {
 }
 
 function App() {
+  const isServicesPage = window.location.pathname.replace(/\/+$/, '') === '/services';
+
   useEffect(() => {
+    if (isServicesPage) {
+      document.title = 'Engineering Services | Vinu Thomas';
+      document.querySelector('meta[name="description"]')?.setAttribute(
+        'content',
+        'Engineering and technical services across instrumentation and control, industrial automation, aviation fuel infrastructure, functional safety and operations.',
+      );
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://www.vinuthomas.com/services');
+    }
+
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -431,6 +579,7 @@ function App() {
           name: 'Vinu Thomas',
           image: 'https://www.vinuthomas.com/vinu.png',
           jobTitle: 'Control & Instrumentation Engineering Professional',
+          email: profile.email,
           description: 'Senior engineering and operations leader with more than 30 years of experience in Oil & Gas, energy, aviation fuel infrastructure and industrial automation.',
           sameAs: ['https://www.linkedin.com/in/vintoms?utm_source=share_via&utm_content=profile&utm_medium=member_android'],
           knowsAbout: ['Instrumentation and Control Engineering', 'Industrial Automation', 'PLC', 'SCADA', 'DCS', 'Safety Instrumented Systems', 'Fire and Gas Systems', 'Aviation Fuel Infrastructure'],
@@ -443,7 +592,9 @@ function App() {
     script.text = JSON.stringify(profileData);
     document.head.appendChild(script);
     return () => script.remove();
-  }, []);
+  }, [isServicesPage]);
+
+  if (isServicesPage) return <ServicesPage/>;
 
   return (
     <>
@@ -452,6 +603,7 @@ function App() {
         <Hero/>
         <About/>
         <Expertise/>
+        <Services/>
         <Credentials/>
         <Knowledge/>
         <Gallery/>
