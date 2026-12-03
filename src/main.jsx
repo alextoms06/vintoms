@@ -164,7 +164,7 @@ function Expertise() {
       <SectionLabel index="02">Capabilities</SectionLabel>
       <div className="section-heading reveal">
         <p className="kicker">Areas of expertise</p>
-        <h2 id="expertise-title">Technical depth.<br/>Operational perspective.</h2>
+        <h2 id="expertise-title">Fields of Expertise.<br/>Knowledge Domains.</h2>
       </div>
       <div className="expertise-grid">
         {expertise.map(([title, text], i) => (
@@ -227,7 +227,7 @@ function Services() {
       <SectionLabel index="03">Engineering services</SectionLabel>
       <div className="services-header section-heading reveal">
         <p className="kicker">Services</p>
-        <h2 id="services-title">Engineering expertise.<br/>Practical support.</h2>
+        <h2 id="services-title">Engineering Solutions.<br/>Services Offered.</h2>
       </div>
       <div className="services-list">
         {engineeringServices.map((service, index) => (
@@ -245,7 +245,7 @@ function Services() {
             </button>
             {openService === index && (
               <div className="service-preview" id={`service-preview-${index}`}>
-                <a className="service-more" href={`/services#service-${index + 1}`}>
+                <a className="service-more" href={`/?page=services#service-${index + 1}`}>
                   Know more <Icon name="arrow" size={17}/>
                 </a>
               </div>
@@ -544,7 +544,8 @@ function Contact() {
 }
 
 function App() {
-  const isServicesPage = window.location.pathname.replace(/\/+$/, '') === '/services';
+  const isServicesPage = window.location.pathname.replace(/\/+$/, '') === '/services'
+    || new URLSearchParams(window.location.search).get('page') === 'services';
 
   useEffect(() => {
     if (isServicesPage) {
@@ -594,22 +595,22 @@ function App() {
     return () => script.remove();
   }, [isServicesPage]);
 
-  if (isServicesPage) return <ServicesPage/>;
-
   return (
-    <>
-      <Header/>
-      <main>
-        <Hero/>
-        <About/>
-        <Expertise/>
-        <Services/>
-        <Credentials/>
-        <Knowledge/>
-        <Gallery/>
-        <Contact/>
-      </main>
-    </>
+    isServicesPage ? <ServicesPage/> : (
+      <>
+        <Header/>
+        <main>
+          <Hero/>
+          <About/>
+          <Expertise/>
+          <Services/>
+          <Credentials/>
+          <Knowledge/>
+          <Gallery/>
+          <Contact/>
+        </main>
+      </>
+    )
   );
 }
 
